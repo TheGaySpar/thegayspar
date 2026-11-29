@@ -1,0 +1,17 @@
+[Unit]
+Description=thegayspar
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/thegayspar/current
+ExecStart=/usr/bin/gunicorn --workers 2 --bind 127.0.0.1:1337 app:app
+Restart=always
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
